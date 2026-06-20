@@ -217,12 +217,14 @@ Frontend docs: [frontend/README.md](./frontend/README.md).
 ## Deployment
 
 Deployment docs: [deployment.md](./deployment.md).
+生产部署指导（使用 Docker Compose、Traefik 反向代理与自动 HTTPS、生产环境的 .env/密钥管理、服务启动顺序与注意事项）。
 
 ## Development
 
 General development docs: [development.md](./development.md).
 
 This includes using Docker Compose, custom local domains, `.env` configurations, etc.
+ 本地开发流程（用 Docker Compose 启动开发环境、配置自定义本地域名、使用 Mailcatcher、本地 .env 设置、快速启动/热重载、运行测试流程等）。
 
 ## Release Notes
 
