@@ -42,6 +42,7 @@ const formSchema = z
     confirm_password: z
       .string()
       .min(1, { message: "Please confirm your password" }),
+    tips: z.string().optional(),
     is_superuser: z.boolean(),
     is_active: z.boolean(),
   })
