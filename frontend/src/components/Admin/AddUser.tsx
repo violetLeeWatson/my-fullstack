@@ -68,6 +68,7 @@ const AddUser = () => {
       confirm_password: "",
       is_superuser: false,
       is_active: false,
+      tips: ""
     },
   })
 
@@ -178,6 +179,25 @@ const AddUser = () => {
                         type="password"
                         {...field}
                         required
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+               <FormField
+                control={form.control}
+                name="tips"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>
+                      Tips
+                    </FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="Tips"
+                        {...field}
                       />
                     </FormControl>
                     <FormMessage />
