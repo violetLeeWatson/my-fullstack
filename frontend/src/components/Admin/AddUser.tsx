@@ -42,6 +42,7 @@ const formSchema = z
     confirm_password: z
       .string()
       .min(1, { message: "Please confirm your password" }),
+    tips: z.string().optional(),
     is_superuser: z.boolean(),
     is_active: z.boolean(),
   })
@@ -68,6 +69,7 @@ const AddUser = () => {
       confirm_password: "",
       is_superuser: false,
       is_active: false,
+      tips: ""
     },
   })
 
@@ -178,6 +180,25 @@ const AddUser = () => {
                         type="password"
                         {...field}
                         required
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+               <FormField
+                control={form.control}
+                name="tips"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>
+                      Tips
+                    </FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="Tips"
+                        {...field}
                       />
                     </FormControl>
                     <FormMessage />

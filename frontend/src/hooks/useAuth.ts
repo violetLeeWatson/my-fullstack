@@ -12,7 +12,8 @@ import { handleError } from "@/utils"
 import useCustomToast from "./useCustomToast"
 
 const isLoggedIn = () => {
-  return localStorage.getItem("access_token") !== null
+  const token = localStorage.getItem("access_token")
+  return Boolean(token && token.trim() !== "")
 }
 
 const useAuth = () => {

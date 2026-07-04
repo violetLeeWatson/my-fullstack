@@ -1,0 +1,10 @@
+# Ignore local development artifacts and dependencies
+**/node_modules
+**/.git
+**/.venv
+**/.idea
+**/.vscode
+**/.DS_Store
+**/dist
+**/build
+debug.Dockerfile

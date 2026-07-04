@@ -65,6 +65,21 @@ export const columns: ColumnDef<UserTableData>[] = [
     ),
   },
   {
+    accessorKey: "tips",
+    header: "Tips",
+    cell: ({ row }) => (
+      <div className="flex items-center gap-2">
+        <span
+          className={cn(
+            "size-2 rounded-full",
+            row.original.is_active ? "bg-green-500" : "bg-gray-400",
+          )}
+        />
+        <span className="text-muted-foreground">{row.original.tips || ""}</span>
+      </div>
+    ),
+  },
+  {
     id: "actions",
     header: () => <span className="sr-only">Actions</span>,
     cell: ({ row }) => (

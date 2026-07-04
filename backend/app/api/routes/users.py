@@ -1,3 +1,4 @@
+import logging
 import uuid
 from typing import Any
 
@@ -27,8 +28,9 @@ from app.models import (
 from app.utils import generate_new_account_email, send_email
 
 router = APIRouter(prefix="/users", tags=["users"])
+logger = logging.getLogger(__name__)
 
-
+# 获取user列表
 @router.get(
     "/",
     dependencies=[Depends(get_current_active_superuser)],
@@ -67,14 +69,23 @@ def create_user(*, session: SessionDep, user_in: UserCreate) -> Any:
 
     user = crud.create_user(session=session, user_create=user_in)
     if settings.emails_enabled and user_in.email:
-        email_data = generate_new_account_email(
-            email_to=user_in.email, username=user_in.email, password=user_in.password
-        )
-        send_email(
-            email_to=user_in.email,
-            subject=email_data.subject,
-            html_content=email_data.html_content,
-        )
+        try:
+            email_data = generate_new_account_email(
+                email_to=user_in.email,
+                username=user_in.email,
+                password=user_in.password,
+            )
+            send_email(
+                email_to=user_in.email,
+                subject=email_data.subject,
+                html_content=email_data.html_content,
+            )
+        except Exception as exc:
+            logger.warning(
+                "Failed to send new account email for %s: %s",
+                user_in.email,
+                exc,
+            )
     return user
 
 
